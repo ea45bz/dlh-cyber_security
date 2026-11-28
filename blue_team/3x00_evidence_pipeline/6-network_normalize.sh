@@ -79,12 +79,12 @@ jq -c  '. + {
          protocol: .protocol,
          bytes_in: .bytes_in,
          bytes_out: .bytes_out
-       }' "${EVID_DIR}/suricata_eve.json" >"$OUT_NET_PCAP"
+       }' "${EVID_DIR}/pcap_summary.json" >"$OUT_NET_PCAP"
 
 # ------------------------------------------------------------------
 # copy output
 cat $OUT_NET_FW $OUT_NET_SUR $OUT_NET_PCAP>>$OUT_NET
-#cat $OUT_NET >> $OUT_NORM
+cat $OUT_NET >> $OUT_NORM
 # ------------------------------------------------------------------
 # Summary
 printf '\n%s\n' "firewall.csv        : $(wc -l < $OUT_NET_FW) records normalized"
