@@ -6,7 +6,7 @@
 
 set -euo pipefail
 
-EVID_DIR="~/evidence_pack_primary/network/"
+EVID_DIR="$HOME/evidence_pack_primary/network/"
 OUT_NORM=normalized_events.json          # append to existing file
 OUT_NET=network_events.json             # overwrite (new hand‑off)
 OUT_NET_FW=network_events_fw.json
@@ -83,8 +83,8 @@ jq -c  '. + {
 
 # ------------------------------------------------------------------
 # copy output
-cat $OUT_NET_FW $OUT_NET_SUR $OUT_NET_PCAP>>$OUT_NET
-cat $OUT_NET >> $OUT_NORM
+cat "$OUT_NET_FW" "$OUT_NET_SUR" "$OUT_NET_PCAP">>"$OUT_NET"
+cat "$OUT_NET" >> "$OUT_NORM"
 # ------------------------------------------------------------------
 # Summary
 printf '\n%s\n' "firewall.csv        : $(wc -l < $OUT_NET_FW) records normalized"
