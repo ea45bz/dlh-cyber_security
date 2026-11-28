@@ -4,7 +4,7 @@
 set -euo pipefail
 IFS=$'\n\t'
 
-ROOT="~/evidence_pack_primary"
+ROOT="evidence_pack_primary"
 OUT_FILE="windows_events.json"
 
 declare -A file_counts
@@ -25,7 +25,8 @@ add_records() {
                 provider:      (.provider    // empty),
                 raw_message:   (.raw_message // empty),
                 event_data:    (.event_data  // empty),
-                source_origin: $src
+                source_origin: "evidence_pack",
+                event_category: $src,
             }' <<<"$line")
         records+=("$json")
     done < "$src"
@@ -35,9 +36,9 @@ add_records() {
 }
 
 # evidence‑pack files
-add_records "$ROOT/windows/security.json" "evidence_pack"
-add_records "$ROOT/windows/sysmon.json"   "evidence_pack"
-add_records "$ROOT/windows/powershell.json" "evidence_pack"
+add_records "$ROOT/windows/security.json" "windows_json"
+add_records "$ROOT/windows/sysmon.json"   "windows_json"
+add_records "$ROOT/windows/powershell.json" "windows_json"
 # student telemetry
 telemetry_file="$ROOT/student_telemetry/windows_events.json"
 count=0
@@ -53,7 +54,7 @@ if [[ -f $telemetry_file ]]; then
                 event_category: (.event_category // empty),
                 channel:       (.user     // empty),
                 raw_message:   (.raw_message // empty),
-                source_origin: "student_telemetry"
+                source_origin: "student_telemetry",
             }' <<<"$line")
         records+=("$json")
         count=$((count + 1))
