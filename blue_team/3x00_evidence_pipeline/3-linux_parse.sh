@@ -8,6 +8,7 @@ ROOT="/home/admin/lab3/evidence_pack_primary"
 AUTH_LOG="$ROOT/linux/auth.log"
 AUDIT_LOG="$ROOT/linux/audit.log"
 SYSLOG="$ROOT/linux/syslog"
+STUDY="$ROOT/student_telemetry/linux_events.json"
 OUT_FILE="linux_events.json"
 
 awk '
@@ -40,17 +41,17 @@ awk '
     if (usr!="")   printf("\"user\":\"%s\",", usr); else printf("\"user\":null,")
 
     # escape raw_message
-    gsub(/"/,"\\\"", orig)
-    printf "\"raw_message\":\"%s\",\"parsed_fields\":{", orig
-
+    gsub(/\r/, "", orig) gsub(/"/,"\\\"", orig)
+    printf("\"raw_message\":\"%s\",\"parsed_fields\":{", orig)
     first=1
     for (k in kv) {
         if (!first) printf ","
         first=0
-        v=kv[k]; gsub(/"/,"\\\"",v)
+        v=kv[k]; gsub(/\r/, "", v) gsub(/"/,"\\\"",v)
         printf "\"%s\":\"%s\"", k, v
     }
-    printf "},\"source_origin\":\"evidence_pack\"}\n"
+    printf "},\"source_origin\":\"evidence_pack\","
+    printf "\"event_category\":\"authentication\"}\n"
 }
 ' "$AUTH_LOG"  > "$OUT_FILE.tmp"
 
@@ -85,17 +86,18 @@ awk '
     if (usr!="")   printf("\"user\":\"%s\",", usr); else printf("\"user\":null,")
 
     # escape raw_message
-    gsub(/"/,"\\\"", orig)
-    printf "\"raw_message\":\"%s\",\"parsed_fields\":{", orig
+    gsub(/\r/, "", orig) gsub(/"/,"\\\"", orig)
+    printf("\"raw_message\":\"%s\",\"parsed_fields\":{", orig)
 
     first=1
     for (k in kv) {
         if (!first) printf ","
         first=0
-        v=kv[k]; gsub(/"/,"\\\"",v)
+        v=kv[k]; gsub(/\r/, "", v) gsub(/"/,"\\\"",v)
         printf "\"%s\":\"%s\"", k, v
     }
-    printf "},\"source_origin\":\"evidence_pack\"}\n"
+    printf "},\"source_origin\":\"evidence_pack\","
+    printf "\"event_category\":\"syslog\"}\n"
 }
 ' "$SYSLOG" >> "$OUT_FILE.tmp"
 
@@ -133,40 +135,32 @@ awk '
     if ("acct" in kv)   user=kv["acct"]
     else if ("uid" in kv)  { if (kv["uid"]=="0") user="root"; else user=kv["uid"] }
 
-    # escaped raw message for JSON field
-    gsub(/"/,"\\\"", orig)
-
     # build JSON object
     printf("{\"timestamp_raw\":\"%s\",\"hostname\":\"%s\",\"audit_type\":\"%s\",",
            ts_raw, hostname, audit_type)
     printf("\"pid\":%s,", pid)
     if (user=="null") printf "\"user\":null,"; else printf "\"user\":\"%s\"," , user
 
-    printf "\"raw_message\":\"%s\",\"parsed_fields\":{", orig
+    # escaped raw message for JSON field
+    gsub(/\r/, "", orig) gsub(/"/,"\\\"", orig)
+    printf("\"raw_message\":\"%s\",\"parsed_fields\":{", orig)
 
     first=1
     for (k in kv) {
         if (!first) printf ","
         first=0
-        v=kv[k]; gsub(/"/,"\\\"",v)
+        v=kv[k]; gsub(/\r/, "", v) gsub(/"/,"\\\"",v)
         printf "\"%s\":\"%s\"", k, v
     }
-    printf "},\"source_origin\":\"evidence_pack\"}\n"
+    printf "},\"source_origin\":\"evidence_pack\","
+    printf "\"event_category\":\"audit\"}\n"
 }
 '  "$AUDIT_LOG" >> "$OUT_FILE.tmp"
 
 # student telemetry
-STUDY="$ROOT/student_telemetry/linux_events.json"
 if [[ -f $STUDY ]]; then
     echo "appending student telemetry ..."
-    awk '
-        {
-            if ($0 ~ /source_origin:/) next
-            # ensure source_origin field exists
-            sub(/}$/,"\"source_origin\":\"student_telemetry\"}")
-            print
-        }
-    ' "$STUDY" >> "$OUT_FILE.tmp"
+    jq -c '. + {source_origin: "student_telemetry"}' "$STUDY" >> "$OUT_FILE.tmp"
 fi
 
 mv "$OUT_FILE.tmp" "$OUT_FILE"
