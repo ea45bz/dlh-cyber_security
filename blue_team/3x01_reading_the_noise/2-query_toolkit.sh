@@ -1,4 +1,4 @@
-#!//bin/bash
+#!/bin/bash
 # 2-query_toolkit.sh – ad‑hoc queries over the enriched event set
 #
 # Hand-off location (default)
