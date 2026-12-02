@@ -51,6 +51,7 @@ awk '
         printf "\"%s\":\"%s\"", k, v
     }
     printf "},\"source_origin\":\"evidence_pack\","
+    printf "\"source_type\":\"linux\","
     printf "\"event_category\":\"authentication\"}\n"
 }
 ' "$AUTH_LOG"  > "$OUT_FILE.tmp"
@@ -97,6 +98,7 @@ awk '
         printf "\"%s\":\"%s\"", k, v
     }
     printf "},\"source_origin\":\"evidence_pack\","
+    printf "\"source_type\":\"linux\","
     printf "\"event_category\":\"syslog\"}\n"
 }
 ' "$SYSLOG" >> "$OUT_FILE.tmp"
@@ -153,6 +155,7 @@ awk '
         printf "\"%s\":\"%s\"", k, v
     }
     printf "},\"source_origin\":\"evidence_pack\","
+    printf "\"source_type\":\"linux\","
     printf "\"event_category\":\"audit\"}\n"
 }
 '  "$AUDIT_LOG" >> "$OUT_FILE.tmp"

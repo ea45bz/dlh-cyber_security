@@ -26,6 +26,7 @@ add_records() {
                 raw_message:   (.raw_message // empty),
                 event_data:    (.event_data  // empty),
                 source_origin: "evidence_pack",
+                source_type:  "windows",
                 event_category: $src,
             }' <<<"$line")
         records+=("$json")

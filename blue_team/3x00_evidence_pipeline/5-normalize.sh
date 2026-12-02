@@ -1,10 +1,9 @@
-#!/bin/bash
+#!/usr/bin/python3
 """
 5-normalize.sh – Convert Windows/Linux NDJSON into a unified, schema‑validated dataset.
 Uses jsonschema.validate() against event_schema.json
 """
 
-python3 -c '''
 import json
 import sys
 from datetime import UTC, datetime, timezone
@@ -13,7 +12,7 @@ from pathlib import Path
 from dateutil import parser as dtparser
 from jsonschema import ValidationError, validate
 
-SCHEMA_FILE = Path("/mnt/share/3x00_evidence_pipeline/event_schema.json")
+SCHEMA_FILE = Path("event_schema.json")
 with SCHEMA_FILE.open() as f:
     schema = json.load(f)
 
@@ -34,6 +33,33 @@ def safe_get(d, path):
             return None
         d = d[part]
     return d
+
+
+'''
+
+def cast_value(val, typ):
+    """Coerce val to the declared type (or return None on failure)."""
+    if val is None:
+        return None
+    try:
+        if typ == "string":
+            return str(val)
+        if typ == "integer":
+            return int(val)
+        if typ == "float":
+            return float(val)
+        if typ == "boolean":
+            if isinstance(val, bool):
+                return val
+            return str(val).lower() in ("true", "1", "yes")
+        if typ == "timestamp" or typ == "object" or typ == "array":
+            # let the validator handle format checks / JSON compatibility
+            return val
+    except Exception:
+        return None
+    return val
+'''
+
 
 def to_iso8601(ts_raw):
     """
@@ -74,6 +100,8 @@ def normalize_record(src_record: dict, src_type: str) -> (dict | None, str | Non
             norm[rec_key] = rec_val
         elif rec_key in source_mapping:
             norm[source_mapping[rec_key]] = rec_val
+        else:
+            norm[rec_key] = rec_val
     # add required fields with value None
     for f in schema.get("required"):
         if f not in norm:
@@ -163,5 +191,3 @@ print(
 print(f"total            : normalized {total_norm} quarantined {total_quar}")
 print(f"normalized_events.json written ({norm_out.stat().st_size / 1024:.1f} KB)")
 print(f"quarantine.json   written ({quar_out.stat().st_size / 1024:.1f} KB)")
-
-'''

@@ -6,7 +6,7 @@
 
 set -euo pipefail
 
-EVID_DIR="$HOME/evidence_pack_primary/network/"
+EVID_DIR="/mnt/share/3x00_evidence_pipeline/evidence_pack_primary/network/"
 OUT_NORM=normalized_events.json          # append to existing file
 OUT_NET=network_events.json             # overwrite (new hand‑off)
 OUT_NET_FW=network_events_fw.json

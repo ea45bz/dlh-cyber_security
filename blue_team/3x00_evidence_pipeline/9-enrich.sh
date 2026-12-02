@@ -20,7 +20,7 @@
 
 set -euo pipefail
 
-HOME="~"
+HOME="."
 CLEANED="cleaned_events.json"
 ASSET_INV="${HOME}/evidence_pack_primary/context/asset_inventory.json"
 ZONES="${HOME}/evidence_pack_primary/context/network_zones.json"
