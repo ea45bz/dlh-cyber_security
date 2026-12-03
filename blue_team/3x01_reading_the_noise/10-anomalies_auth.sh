@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/bin/bash
 # 10-anomalies_auth.sh – flag auth‑related anomalies in the evaluation window
 
 HANDOFF_DIR=${HANDOFF_DIR:-"$HOME/3x00_handoff/evidence_handoff"}
