@@ -64,10 +64,8 @@ fi
 declare -A self_breakdown live_breakdown
 self_breakdown[auth]=$SELF_AUTH
 self_breakdown[process]=$SELF_PROC
-self_breakdown[network]=$SELF_NET
 live_breakdown[auth]=$LIVE_AUTH
 live_breakdown[process]=$LIVE_PROC
-live_breakdown[network]=$LIVE_NET
 
 # ---------- verdict ----------------------------------------------------
 THRESHOLD=5
@@ -86,13 +84,11 @@ cat > "$HANDOFF_DIR/baseline_validation.json" <<JSON
     {
       "auth": $SELF_AUTH,
       "process": $SELF_PROC,
-      "network": $SELF_NET
     },
   "per_type_breakdown_live":
     {
       "auth": $LIVE_AUTH,
       "process": $LIVE_PROC,
-      "network": $LIVE_NET
     },
   "verdict": "$PASS"
 }
