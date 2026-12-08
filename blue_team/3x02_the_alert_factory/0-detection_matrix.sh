@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!#!/bin/bash
 # 0-detection_matrix.sh – generate a decision matrix for each source type
 
 set -euo pipefail
