@@ -1,0 +1,30 @@
+# rules/sigma/004_recon_tool_execution.yml
+title: Reconnaissance Tool Execution Not Seen in Baseline
+id: 1e2c6f38-3d7b-4c5b-a7ef-09d4a91a0bb2   # UUID v4
+status: experimental
+description: |
+  Detects the execution of common reconnaissance utilities that were **not** observed in the baseline_process.json for this host.
+  The baseline_seen field is injected by the runner from baseline_process.json.
+logsource:
+  category: process_creation
+
+selection_windows:
+  event_id: 4688   # Sysmon Process Create
+  process_name:
+    - whoami.exe
+    - net.exe
+    - systeminfo.exe
+    - tasklist.exe
+    - netstat.exe
+    - nmap.exe
+  baseline_seen: false
+
+level: medium
+tags:
+  - attack.discovery
+  - attack.t1087
+  - attack.t1082
+
+falsepositives:
+  - System inventory scripts that occasionally invoke `net` or `systeminfo`.
+  - Automated network scanning tools used by internal security teams (e.g., scheduled nmap scans).

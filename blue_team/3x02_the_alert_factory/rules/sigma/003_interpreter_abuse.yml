@@ -1,0 +1,33 @@
+title: Windows Interpreter Abuse from Unusual Parent
+id: 2f9e1c4b-7b3a-46fd-9d93-8d4aa5c0e6b1   # UUID v4
+status: experimental
+description: |
+  Detects execution of PowerShell or other Windows interpreters that do not originate from the normal shell environment.
+  Legitimate MedDefense maintenance scripts (e.g., scheduled PowerShell jobs, scripted installs) are covered by the false‑positive list below.
+
+logsource:
+  product: windows
+  category: process_creation
+
+selection:
+  event_id: 4688   # Sysmon Process Create
+  process_name:
+    - powershell.exe
+    - cmd.exe
+    - wscript.exe
+    - cscript.exe
+    - mshta.exe
+  parent_process_name:
+    not_in:
+      - cmd.exe
+      - powershell.exe
+
+level: high
+tags:
+  - attack.execution
+  - attack.t1059.001
+  - attack.t1059.003
+
+falsepositives:
+  - Scheduled PowerShell maintenance jobs that run under `services.exe`.
+  - Automated installer scripts launched from the Windows Installer service (`msiexec.exe`).
