@@ -1,0 +1,31 @@
+# rules/sigma/002_windows_offhours_privileged_logon.yml
+title: Suspicious Off‑Hours Privileged Windows Logon
+id: c1b7a8e3-0d47-4bb9-b6d2-e5f1bfbd9a41
+status: experimental
+description: >
+  Detects privileged Windows logons (event_id 4624 or4672) that occur during
+  off‑hours (18:00‑05:59).
+  The rule depends on a custom field *hour_of_day* computed by the Sigma runner from
+  the event timestamp.
+  In a healthcare environment, privileged access outside normal business hours is
+  uncommon and often signals a compromised account or an unauthorized activity.
+logsource:
+  product: windows
+  service: security
+
+selection:
+  event_id: [4624, 4672]
+  LogonType: [3,10]
+
+detection:
+  selection
+condition: '1 of them and (hour_of_day >=18 or hour_of_day <=5)'
+
+level: medium
+tags:
+- attack.initial_access
+- attack.t1078
+
+falsepositives:
+- After‑hours support staff using remote management tools.
+- Scheduled administrative jobs that run under a privileged account during maintenance windows.
