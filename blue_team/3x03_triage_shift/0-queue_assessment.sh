@@ -10,8 +10,8 @@ CATALOG_DIR=${CATALOG_DIR:-"$HOME/3x02_package/detection_catalog"}
 TRIAGE_PKG=${TRIAGE_PKG:-"$HOME/3x03_package/triage_package"}
 ASSETS_DIR=${ASSETS_DIR:-"$HOME/3x03_assets"}
 
-QUEUE=$CATALOG_DIR/alerts/alert_queue.json
-SCHEMA=$CATALOG_DIR/alerts/alert_queue_schema.json
+QUEUE_FILE=$CATALOG_DIR/alerts/alert_queue.json
+SCHEMA_FILE=$CATALOG_DIR/alerts/alert_queue_schema.json
 QUEUE_ASSESSMENT=$CATALOG_DIR/alerts/queue_assessment.json
 
 if [[ ! -f $QUEUE_FILE ]]; then
@@ -24,7 +24,7 @@ if [[ ! -f $SCHEMA_FILE ]]; then
 fi
 
 # --------------------------------------------------------------------------- #
-python3 - "$QUEUE" "$SCHEMA" "$QUEUE_ASSESSMENT" <<'PY'
+python3 - "$QUEUE_FILE" "$SCHEMA_FILE" "$QUEUE_ASSESSMENT" <<'PY'
 import json, os, re, sys
 from collections import Counter, defaultdict
 from pathlib import Path
