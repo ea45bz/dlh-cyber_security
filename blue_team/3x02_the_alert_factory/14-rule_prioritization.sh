@@ -11,7 +11,7 @@ QUALITY  ="$HANDOFF_DIR/rule_quality.json"
 COVERAGE ="$HANDOFF_DIR/attack_coverage.json"   # file that maps rule_id → list of attack.tXXXX tags
 OUT_JSON="$HANDOFF_DIR/rule_prioritization.json"
 
-python3 - <<'PY'
+python3 - "$RISK_REG" "$QUALITY" "$COVERAGE" "$OUT_JSON" <<'PY'
 import json, sys
 
 # --------------------------------------------------------------------------- #
@@ -90,4 +90,3 @@ for i, rec in enumerate(entries[:10], start=1):
 print(f"\norphan rules (no risk scenario covers) : {orphan_count}")
 print("rule_prioritization.json written")
 PY
-"$RISK_REG" "$QUALITY" "$COVERAGE" "$OUT_JSON"
