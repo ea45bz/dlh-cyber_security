@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/bin/bash
 # 14‑rule_prioritization.sh – rank Sigma rules by organizational risk
 
 set -euo pipefail
