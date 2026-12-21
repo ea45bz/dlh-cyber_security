@@ -54,9 +54,8 @@ target_host=$(jq -r '.target_host' "$anchor")
 time_start=$(jq -r '.time_window.start' "$anchor")
 time_end=$(jq -r '.time_window.end' "$anchor")
 
-anchor_result=$(jq --arg host $target_host --arg start $time_end --arg end $time_end \
+anchor_result=$(jq --arg host $target_host --arg start $time_start --arg end $time_end \
 '. |select(.hostname == $host)| select(.timestamp > $start) |select(.timestamp < $end)' $HANDOFF_DIR/data/enriched_events.json)
-
 
 if [[ -n  "${anchor_result:-}" ]]; then
     echo "ok (db-patient-01 matched in enriched_events.json)";
