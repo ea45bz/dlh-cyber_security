@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/bin/bash
 # 1-wazuh_workspace.sh – validate Wazuh export artefacts and create a workspace record
 
 set -euo pipefail
