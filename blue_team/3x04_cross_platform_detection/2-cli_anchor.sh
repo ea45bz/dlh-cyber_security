@@ -35,7 +35,7 @@ cmd_start=$(date +%s)
 matched_events=($(jq -r --arg host "$target_host" \
                 --arg start "$start_time" \
                 --arg end "$end_time" \
-                --arg ip_list "${ip_list[@]}" \
+                --arg ip_list '${ip_list[@]}' \
                 '. | select(.hostname==$host and .timestamp >= $start and .timestamp <= $end and .src_ip|IN($ip_list)) | .timestamp' $EVENTS_JSON))
                 #'. |  select(.hostname==$host and .timestamp >= $start and .timestamp <= $end ) | .timestamp' $EVENTS_JSON))
 
@@ -67,8 +67,8 @@ echo "elapsed     : $elapsed seconds, 5 commands"
 matched_events=($(jq -r --arg host "$target_host" \
                 --arg start "$start_time" \
                 --arg end "$end_time" \
-                --arg ip_list "${ip_list[@]}" \
-                '. | select(.hostname==$host and .timestamp >= $start and .timestamp <= $end and (.src_ip|in($ip_list))' $EVENTS_JSON
+                --arg ip_list '${ip_list[@]}' \
+                '. | select(.hostname==$host and .timestamp >= $start and .timestamp <= $end and .src_ip|IN($ip_list)) | .timestamp' $EVENTS_JSON))
                 #'. |  select(.hostname==$host and .timestamp >= $start and .timestamp <= $end ) ' $EVENTS_JSON))
 
 
