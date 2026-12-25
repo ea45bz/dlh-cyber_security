@@ -36,8 +36,8 @@ matched_events=($(jq -r --arg host "$target_host" \
                 --arg start "$start_time" \
                 --arg end "$end_time" \
                 --arg ip_list "${ip_list[@]}" \
-                '. |  select(.hostname==$host and .timestamp >= $start and .timestamp <= $end ) | .timestamp' $EVENTS_JSON))
-                #'. | select(.hostname==$host and .timestamp >= $start and .timestamp <= $end and (.src_ip|in($ip_list))' $EVENTS_JSON
+                '. | select(.hostname==$host and .timestamp >= $start and .timestamp <= $end and (.src_ip|in($ip_list))' $EVENTS_JSON
+                #'. |  select(.hostname==$host and .timestamp >= $start and .timestamp <= $end ) | .timestamp' $EVENTS_JSON))
 
 echo "matched     : ${#matched_events[@]} events in enriched_events.json"
 
@@ -48,7 +48,7 @@ echo "last event  : ${sorted_events[-1]}"
 
 # ---- rule metadata --------------------------------------------------------
 RULE_FILE="$RULE_PATH/000_ssh_brute_force.yml"
-if [[ -f RULE_FILE ]]; then
+if [[ -f "$RULE_FILE" ]]; then
     detection_section=$(yq '.detection' "$RULE_FILE")
     logsource_section=$(yq '.logsource' "$RULE_FILE")
     echo "rule        : 001_ssh_brute_force ($(yq -r '.tags[]' "$RULE_FILE" | grep 'attack.t' || echo))"
