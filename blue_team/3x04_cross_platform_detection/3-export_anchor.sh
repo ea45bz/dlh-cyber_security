@@ -34,7 +34,6 @@ echo "last event  : $last_ts"
 # ---- read dashboard trace -----------------------------------------------
 trace_json=$(jq -c '.' "$TRACE_FILE")
 click_path=($(echo "$trace_json" | jq -c '.click_path' | tr -d '[],'))
-readarray -t sorted_events < <(for a in "${matched_events[@]}"; do echo "$a"; done | sort)
 
 steps_loaded=${#click_path[@]}
 estimated_time=$(echo "$trace_json" | jq -r '.estimated_time_seconds')
