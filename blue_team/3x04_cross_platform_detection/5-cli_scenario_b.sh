@@ -65,7 +65,7 @@ finding=$(jq -n \
     --argjson techniques '["T1078.002","T1059.001"]' \
     --arg ambiguity "$ambig_note" \
     '{scenario_id:$scenario_id,interface:$interface,
-      confidence:$confidence,attack_techniques:$technologies,
+      confidence:$confidence,attack_techniques:$techniques,
       ambiguity:$ambiguity}')
 
 echo "$finding" >"$OUT_FINDING"
