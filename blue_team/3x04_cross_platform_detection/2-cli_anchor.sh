@@ -28,26 +28,26 @@ printf "window      : %s -> %s\n" "$start_time" "$end_time"
 printf "attacker ips: "
 printf "%s " "${ip_list[@]}"
 echo
-
 # ---- filter enriched events ------------------------------------------------
 cmd_start=$(date +%s)
 
-matched_events=($(jq -r --arg host "$target_host" \
+events=$(jq -c --arg host "$target_host" \
                 --arg start "$start_time" \
                 --arg end "$end_time" \
                 --arg ip_list '${ip_list[@]}' \
-                '. | select(.hostname==$host and .timestamp >= $start and .timestamp <= $end and .src_ip|IN($ip_list)) | .timestamp' $EVENTS_JSON))
-                #'. |  select(.hostname==$host and .timestamp >= $start and .timestamp <= $end ) | .timestamp' $EVENTS_JSON))
+             '. | select(.hostname==$host and .timestamp >= $start and .timestamp <= $end and .src_ip|IN($ip_list))' $EVENTS_JSON)
+#'. |  select(.hostname==$host and .timestamp >= $start and .timestamp <= $end )' $EVENTS_JSON)
 
-echo "matched     : ${#matched_events[@]} events in enriched_events.json"
 
-readarray -t sorted_events < <(for a in "${matched_events[@]}"; do echo "$a"; done | sort)
+echo "matched     : $(echo "$events" |wc -l) events in enriched_events.json"
 
-echo "first event : ${sorted_events[1]:-}"
-echo "last event  : ${sorted_events[-1]:-}"
+readarray -t sorted_events < <(for a in "${events[@]}"; do echo "$a"; done | sort)
+
+echo "first event : $(echo ${sorted_events[1]:-} |jq '.timestamp')"
+echo "last event : $(echo ${sorted_events[-1]:-} |jq '.timestamp')"
 
 # ---- rule metadata --------------------------------------------------------
-RULE_FILE="$RULE_PATH/000_ssh_brute_force.yml"
+RULE_FILE="$RULE_PATH/001_ssh_brute_force.yml"
 if [[ -f "$RULE_FILE" ]]; then
     detection_section=$(yq '.detection' "$RULE_FILE")
     logsource_section=$(yq '.logsource' "$RULE_FILE")
