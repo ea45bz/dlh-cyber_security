@@ -34,10 +34,9 @@ cmd_start=$(date +%s)
 events=$(jq -c --arg host "$target_host" \
                 --arg start "$start_time" \
                 --arg end "$end_time" \
-                --arg ip_list '${ip_list[@]}' \
-             '. | select(.hostname==$host and .timestamp >= $start and .timestamp <= $end and .src_ip|IN($ip_list))' $EVENTS_JSON)
-#'. |  select(.hostname==$host and .timestamp >= $start and .timestamp <= $end )' $EVENTS_JSON)
-
+                --arg ip_list '$(echo "${ip_list[@]}" | tr -d "[]")' \
+    '. | select(.hostname==$host and .timestamp >= $start and .timestamp <= $end and .src_ip|IN($ip_list))' $EVENTS_JSON)
+ #    '. |  select(.hostname==$host and .timestamp >= $start and .timestamp <= $end )' $EVENTS_JSON)
 
 echo "matched     : $(echo "$events" |wc -l) events in enriched_events.json"
 
