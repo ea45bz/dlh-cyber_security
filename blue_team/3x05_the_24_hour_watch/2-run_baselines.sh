@@ -7,12 +7,11 @@
 
 set -euo pipefail
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-SHIFT_WS="${SHIFT_WORKSPACE:-$HOME/shift_workspace}"
+SHIFT_WORKSPACE="${SHIFT_WORKSPACE:-$HOME/bt/3x05/shift_pack}"
 BASELINE_BIN=${BASELINE_BIN:-"$HOME/3x01_package/baselines/baseline_script"}   # fallback
 
 # ---------- 1. Check pipeline status ------------------------------------
-PIPELINE_JSON="$SHIFT_WS/runtime/pipeline_run.json"
+PIPELINE_JSON="$SHIFT_WORKSPACE/runtime/pipeline_run.json"
 if [[ ! -f $PIPELINE_JSON ]]; then
     echo "[baseline] ERROR: pipeline_run.json not found" >&2
     exit 1
@@ -26,8 +25,8 @@ fi
 echo "[baseline] pipeline check: OK"
 
 # ---------- 2. Run baseline --------------------------------------------
-INFILE="$SHIFT_WS/enriched/enriched_events.json"
-OUTFILE="$SHIFT_WS/enriched/baseline.json"
+INFILE="$SHIFT_WORKSPACE/enriched/enriched_events.json"
+OUTFILE="$SHIFT_WORKSPACE/enriched/baseline.json"
 
 echo "[baseline] invoking $BASELINE_BIN"
 echo "[baseline] input: $INFILE"
@@ -43,7 +42,7 @@ if [[ ! -f $OUTFILE || ! -s $OUTFILE ]]; then
 fi
 
 # ---------- 3. Extract statistics --------------------------------------
-HOSTS_TOTAL=$(jq '.hosts | length' "$OUTFILE")
+HOSTS_TOTAL=$(jq '.host_inventory | length' "$OUTFILE")
 DEV_HOSTS=$(jq '[ .hosts[] | select(.deviation_markers|length>0) ] | length' "$OUTFILE")
 
 # Hot hosts – highest total deviation score (if the baseline JSON
@@ -74,7 +73,7 @@ BASELINE_VER=$($BASELINE_BIN --version 2>/dev/null || echo "unknown")
 # Flatten all deviation markers into a single array
 ALL_MARKERS=$(jq '[ .hosts[].deviation_markers[]? ]' "$OUTFILE")
 
-cat >"$SHIFT_WS/runtime/baseline_run.json" <<EOF
+cat >"$SHIFT_WORKSPACE/runtime/baseline_run.json" <<EOF
 {
   "baseline_version": "$(printf '%s' "$BASELINE_VER")",
   "hosts_total": $HOSTS_TOTAL,
