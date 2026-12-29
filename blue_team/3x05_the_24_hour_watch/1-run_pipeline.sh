@@ -52,10 +52,10 @@ echo "[pipeline] output: $OUTPUT_DIR"
 start_ts=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
 
 # Use stdbuf for line buffering so we can see progress in real time
-stdbuf -oL "$PIPELINE_BIN" "$CAPSTONE_PACK" "$OUTPUT_DIR" 2>&1 | \
+"$PIPELINE_BIN" "$CAPSTONE_PACK" "$OUTPUT_DIR" 2>&1 | \
 tee "$LOG_FILE" | awk '/stage/ {print "[pipeline] " $0}'
 
-pipeline_status=${PIPELINE_BIN##*/}; pipeline_status=$?   # capture exit status
+pipeline_status=$? # capture exit status
 
 end_ts=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
 duration_seconds=$(( $(date +%s -u -d "$end_ts") - $(date +%s -u -d "$start_ts") ))
