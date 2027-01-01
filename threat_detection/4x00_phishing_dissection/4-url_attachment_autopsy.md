@@ -82,7 +82,8 @@
 
 none
 
-- **Finding:** The PDF could contain malicious macros, embedded URLs, or credential‑phishing forms. Its presence increases the attack surface for a victim who opens it. Restricted analysis the offline metadata and a hash-only review.
+- **Finding:** The PDF could contain malicious macros, embedded URLs, or credential‑phishing forms. Do not open or browse the suspicious atttachement. Instead analyze with an isolated sandbox or upload to VirusTotal via CLI.
+
 - **Risk rating:** **High** – potential payload.
 
 ---
