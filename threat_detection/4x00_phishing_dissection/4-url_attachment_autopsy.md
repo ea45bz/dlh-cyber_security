@@ -82,7 +82,7 @@
 
 none
 
-- **Finding:** The PDF could contain malicious macros, embedded URLs, or credential‑phishing forms. Do not open or browse the suspicious atttachement. Instead analyze with an isolated sandbox or upload to VirusTotal via CLI.
+- **Finding:** The PDF could contain malicious macros, embedded URLs, or credential‑phishing forms. Do not open or browse the suspicious atttachement.
 
 - **Risk rating:** **High** – potential payload.
 
@@ -97,6 +97,3 @@ none
 | MedEquip invoice link    | High        |
 | MedDefense benefits link | High        |
 | Invoice PDF attachment   | High        |
-
-All identified indicators are high risk because they represent either a spoofed domain, an external untrusted host, or a malicious attachment that could compromise credentials or deliver malware.  
-No defensive action is required at this stage; the indicators should be logged in the SOC ticketing system and, if possible, submitted to shared threat intel feeds (e.g., VirusTotal, URLScan.io).
