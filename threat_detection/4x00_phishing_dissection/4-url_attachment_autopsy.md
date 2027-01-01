@@ -79,13 +79,13 @@
 - **Indicator type:** Attachment filename
 - **Evidence from email:** PDF attached to a spoofed invoice; no cryptographic signing on the email, and authentication fails for the sender domain.
 - **Safe investigation method:**
-  ```sh
 
-  ```
+calculate the file’s SHA-256 hash, wearch that hash on VirusTotal
 
-upload can INV-2026-04891.pdf to VirusTotal via CLI
+```sh
+sha256sum INV-2026-04891.pdf
+```
 
-````
 - **Finding:** The PDF could contain malicious macros, embedded URLs, or credential‑phishing forms. Its presence increases the attack surface for a victim who opens it.
 - **Risk rating:** **High** – potential payload.
 
@@ -95,14 +95,15 @@ upload can INV-2026-04891.pdf to VirusTotal via CLI
 
 - **Source email:** Not present in E2–E7 (appears in E6's Received header). Included per instruction.
 - **Original value:** `203.0.113.228`
-- **Defanged value:** `20[.]30[.]11[.]32[.]28`
+- **Defanged value:** `203[.]0[.]113[.]228`
 - **Domain or IP:** IPv4 address
 - **Indicator type:** IP
 - **Evidence from email:** Used by `bulk‑mail‑07.canadian-pharma-discount.org` in E6; associated with spam campaign.
 - **Safe investigation method:**
+
 ```sh
 whois 203.0.113.228
-````
+```
 
 - **Finding:** This IP hosts bulk mail for a domain that is used in a high‑score phishing/spam campaign (`Canadian Pharma Discounts`). The IP likely belongs to a low‑cost hosting provider.
 - **Risk rating:** **High** – associated with known malicious email campaigns.
