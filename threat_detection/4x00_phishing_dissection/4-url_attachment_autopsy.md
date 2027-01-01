@@ -87,25 +87,6 @@ none
 
 ---
 
-## Indicator 6 – Malicious IP 203.0.113.228
-
-- **Source email:** E6
-- **Original value:** `203.0.113.228`
-- **Defanged value:** `203[.]0[.]113[.]228`
-- **Domain or IP:** IPv4 address
-- **Indicator type:** IP
-- **Evidence from email:** Used by `bulk‑mail‑07.canadian-pharma-discount.org` in E6; associated with spam campaign.
-- **Safe investigation method:**
-
-```sh
-whois 203.0.113.228
-```
-
-- **Finding:** This IP hosts bulk mail for a domain that is used in a high‑score phishing/spam campaign (`Canadian Pharma Discounts`). The IP likely belongs to a low‑cost hosting provider.
-- **Risk rating:** **High** – associated with known malicious email campaigns.
-
----
-
 ## Summary of Findings
 
 | Indicator                | Risk Rating |
@@ -115,7 +96,6 @@ whois 203.0.113.228
 | MedEquip invoice link    | High        |
 | MedDefense benefits link | High        |
 | Invoice PDF attachment   | High        |
-| IP 203.0.113.228         | High        |
 
 All identified indicators are high risk because they represent either a spoofed domain, an external untrusted host, or a malicious attachment that could compromise credentials or deliver malware.  
 No defensive action is required at this stage; the indicators should be logged in the SOC ticketing system and, if possible, submitted to shared threat intel feeds (e.g., VirusTotal, URLScan.io).
