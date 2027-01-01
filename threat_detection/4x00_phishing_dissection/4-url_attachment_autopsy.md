@@ -10,7 +10,7 @@
   ```sh
   whois meddefense-portal.com
   dig +short meddefense-portal.com
-  curl -I hxxps://meddefense[.]portal[.]com/verify
+  curl -I https://meddefense-portal.com/verify
   ```
 - **Finding:** The domain is not authorized for MedDefense, and the IP is not in any MedDefense whitelist. The link is the main attack vector used to trick Diane Marsh into clicking a malicious portal re‑verification page.
 - **Risk rating:** **High** – spoofed domain, single-click phishing.
@@ -29,7 +29,7 @@
   ```sh
   whois outlook-protection.com
   dig +short outlook-protection.com
-  curl -I hxxps://outlook[.]protection[.]com/verify
+  curl -I https://outlook-protection.com/verify
   ```
 - **Finding:** The domain is a look‑alike of Microsoft’s, but not owned by Microsoft. It uses legitimate authentication for itself, which can mislead users into believing it originates from Microsoft.
 - **Risk rating:** **High** – brand impersonation with easy‑click link.
@@ -48,7 +48,7 @@
   ```sh
   whois medequip-supplies.net
   dig +short medequip-supplies.net
-  curl -I hxxps://medequip[.]supplies[.]net/invoices/pay?id=INV-2026-04891
+  curl -I https://medequip-supplies.net/invoices/pay?id=INV-2026-04891
   ```
 - **Finding:** The link is the primary vector for a fraudulent invoice attack. The domain’s authentication failures make it easy to masquerade as a vendor.
 - **Risk rating:** **High** – financial phishing.
@@ -67,7 +67,7 @@
   ```sh
   whois meddefense-benefits.org
   dig +short meddefense-benefits.org
-  curl -I hxxps://meddefense[.]benefits[.]org/enroll
+  curl -I https://meddefense-benefits.org/enroll
   ```
 - **Finding:** Classic HR‑spoof phishing with a single-click enrollment link.
 - **Risk rating:** **High** – targeted credential harvesting.
@@ -105,7 +105,7 @@
   whois 203.0.113.228
   ping -c 3 203.0.113.228
   traceroute 203.0.113.228
-  curl -I hxxps://203[.]0[.]113[.]228/
+  curl -I https://203.0.113.228/
   ```
 - **Finding:** This IP hosts bulk mail for a domain that is used in a high‑score phishing/spam campaign (`Canadian Pharma Discounts`). The IP likely belongs to a low‑cost hosting provider.
 - **Risk rating:** **High** – associated with known malicious email campaigns.
