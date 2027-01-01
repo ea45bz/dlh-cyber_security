@@ -80,11 +80,7 @@
 - **Evidence from email:** PDF attached to a spoofed invoice; no cryptographic signing on the email, and authentication fails for the sender domain.
 - **Safe investigation method:**
 
-calculate the file’s SHA-256 hash, wearch that hash on VirusTotal
-
-```sh
-sha256sum INV-2026-04891.pdf
-```
+none
 
 - **Finding:** The PDF could contain malicious macros, embedded URLs, or credential‑phishing forms. Its presence increases the attack surface for a victim who opens it.
 - **Risk rating:** **High** – potential payload.
