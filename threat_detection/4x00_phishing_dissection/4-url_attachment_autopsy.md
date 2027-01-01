@@ -10,7 +10,6 @@
   ```sh
   whois meddefense-portal.com
   dig +short meddefense-portal.com
-  curl -I https://meddefense-portal.com/verify
   ```
 - **Finding:** The domain is not authorized for MedDefense, and the IP is not in any MedDefense whitelist. The link is the main attack vector used to trick Diane Marsh into clicking a malicious portal re‑verification page.
 - **Risk rating:** **High** – spoofed domain, single-click phishing.
