@@ -82,14 +82,14 @@
 
 none
 
-- **Finding:** The PDF could contain malicious macros, embedded URLs, or credential‑phishing forms. Its presence increases the attack surface for a victim who opens it.
+- **Finding:** The PDF could contain malicious macros, embedded URLs, or credential‑phishing forms. Its presence increases the attack surface for a victim who opens it. Restricted analysis the offline metadata and a hash-only review.
 - **Risk rating:** **High** – potential payload.
 
 ---
 
 ## Indicator 6 – Malicious IP 203.0.113.228
 
-- **Source email:** Not present in E2–E7 (appears in E6's Received header). Included per instruction.
+- **Source email:** E6
 - **Original value:** `203.0.113.228`
 - **Defanged value:** `203[.]0[.]113[.]228`
 - **Domain or IP:** IPv4 address
