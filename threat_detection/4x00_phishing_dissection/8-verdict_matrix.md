@@ -23,7 +23,7 @@
 ### Triage Accuracy Assessment
 
 - **Correct initial classifications:** 4 out of 8 (E1, E4, E6, E8) → **50 % accuracy**
-- **Misclassifications (initial vs. final):** 5 out of 8 (E2, E3, E5, E7)
+- **Misclassifications (initial vs. final):** 4 out of 8 (E2, E3, E5, E7)
 
 The rapid triage correctly identified the obvious spam and internal messages but missed the subtle authentication failures and targeted phishing cues in the other five emails.
 
